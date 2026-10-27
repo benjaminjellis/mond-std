@@ -13,7 +13,7 @@
 
 (test
   "testing/assert_ne failure"
-  (match (assert_ne "same" "same")
-    (Error msg) ~> (testing/assert
+  (match (assert_ne "same" "same") with
+    (Error msg) -> (testing/assert
                      (string/contains msg "expected values to differ"))
-    _ ~> (Error "assert_ne should have failed")))
+    _ -> (Error "assert_ne should have failed")))

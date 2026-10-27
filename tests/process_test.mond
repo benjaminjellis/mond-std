@@ -3,9 +3,9 @@
 (use std/testing [assert_eq assert_ne])
 
 (let expect_process_error_kind {result expected_kind}
-  (match result
-    (Error err) ~> (assert_eq (process/error_kind err) expected_kind)
-    (Ok _) ~> (Error "expected process error")))
+  (match result with
+    (Error err) -> (assert_eq (process/error_kind err) expected_kind)
+    (Ok _) -> (Error "expected process error")))
 
 (test
   "process/self matches owner of new_subject"
@@ -306,9 +306,9 @@
               (process/new_selector))
             child (process/spawn (f {_} ->
               (process/send_abnormal_exit (process/self) "boom")))
-            result (match (process/selector_receive selector 1000)
-              (Ok message) ~> (assert_eq (:pid message) child)
-              (Error _) ~> (Error "expected trapped exit"))]
+            result (match (process/selector_receive selector 1000) with
+                     (Ok message) -> (assert_eq (:pid message) child)
+                     (Error _) -> (Error "expected trapped exit"))]
         (do (process/trap_exits False)
             result))))
 
@@ -323,9 +323,9 @@
           monitor
           (f {down} -> down)
           (process/new_selector))]
-    (match (process/selector_receive selector 1000)
-      (Ok _) ~> (Ok ())
-      _ ~> (Error "expected process down"))))
+    (match (process/selector_receive selector 1000) with
+      (Ok _) -> (Ok ())
+      _ -> (Error "expected process down"))))
 
 (test
   "process/deselect_specific_monitor removes monitor handler"
@@ -356,9 +356,9 @@
         selector (process/select_monitors
           (f {down} -> down)
           (process/new_selector))]
-    (match (process/selector_receive selector 1000)
-      (Ok _) ~> (Ok ())
-      _ ~> (Error "expected process down"))))
+    (match (process/selector_receive selector 1000) with
+      (Ok _) -> (Ok ())
+      _ -> (Error "expected process down"))))
 
 (test
   "process/is_alive, link and unlink"
@@ -373,19 +373,19 @@
 (test
   "process/send_after delivers delayed message"
   (let [subject (process/new_subject)]
-    (match (process/send_after subject 20 "later")
-      (Ok _) ~> (assert_eq (process/receive_timeout subject 1000) (Ok "later"))
-      (Error _) ~> (Error "send_after failed"))))
+    (match (process/send_after subject 20 "later") with
+      (Ok _) -> (assert_eq (process/receive_timeout subject 1000) (Ok "later"))
+      (Error _) -> (Error "send_after failed"))))
 
 (test
   "process/cancel_timer prevents delayed message"
   (let [subject (process/new_subject)]
-    (match (process/send_after subject 1000 "never")
-      (Ok timer) ~> (let [_ (process/cancel_timer timer)]
+    (match (process/send_after subject 1000 "never") with
+      (Ok timer) -> (let [_ (process/cancel_timer timer)]
                       (expect_process_error_kind
                         (process/receive_timeout subject 100)
                         "timeout"))
-      (Error _) ~> (Error "send_after failed"))))
+      (Error _) -> (Error "send_after failed"))))
 
 (test
   "process/call sends request and waits for reply"
@@ -393,19 +393,19 @@
         _ (process/spawn_unlinked (f {_} ->
           (let [server_subject (process/new_subject)]
             (do (process/send ready server_subject)
-                (match (process/receive_forever server_subject)
-                  (Ok reply_subject) ~>
+                (match (process/receive_forever server_subject) with
+                  (Ok reply_subject) ->
                     (do (process/send reply_subject "hello")
                         ())
-                  (Error _) ~> ())))))]
-    (match (process/receive_timeout ready 1000)
-      (Ok server_subject) ~> (assert_eq
+                  (Error _) -> ())))))]
+    (match (process/receive_timeout ready 1000) with
+      (Ok server_subject) -> (assert_eq
                                (process/call
                                  server_subject
                                  1000
                                  (f {reply_subject} -> reply_subject))
                                (Ok "hello"))
-      (Error _) ~> (Error "server did not start"))))
+      (Error _) -> (Error "server did not start"))))
 
 (test
   "process/call_forever sends request and waits without timeout"
@@ -413,15 +413,15 @@
         _ (process/spawn_unlinked (f {_} ->
           (let [server_subject (process/new_subject)]
             (do (process/send ready server_subject)
-                (match (process/receive_forever server_subject)
-                  (Ok reply_subject) ~>
+                (match (process/receive_forever server_subject) with
+                  (Ok reply_subject) ->
                     (do (process/send reply_subject "forever")
                         ())
-                  (Error _) ~> ())))))]
-    (match (process/receive_timeout ready 1000)
-      (Ok server_subject) ~> (assert_eq
+                  (Error _) -> ())))))]
+    (match (process/receive_timeout ready 1000) with
+      (Ok server_subject) -> (assert_eq
                                (process/call_forever
                                  server_subject
                                  (f {reply_subject} -> reply_subject))
                                (Ok "forever"))
-      (Error _) ~> (Error "server did not start"))))
+      (Error _) -> (Error "server did not start"))))

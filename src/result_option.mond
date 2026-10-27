@@ -3,13 +3,13 @@
 
 ;;; Converts from Result 'a 'e to Some 'a
 (pub let result_ok {result}
-  (match result
-    (Ok x) ~> (Some x)
-    (Error _) ~> None))
+  (match result with
+    (Ok x) -> (Some x)
+    (Error _) -> None))
 
 ;;; Transposes a Result of an Option into an Option of a Result.
 (pub let transpose_result {result}
-  (match result
-    (Ok (Some x)) ~> (Some (Ok x))
-    (Ok None) ~> None
-    (Error err) ~> (Some (Error err))))
+  (match result with
+    (Ok (Some x)) -> (Some (Ok x))
+    (Ok None) -> None
+    (Error err) -> (Some (Error err))))

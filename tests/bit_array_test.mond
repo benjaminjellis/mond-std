@@ -46,17 +46,17 @@
         encoded_no_pad (bit_array/base64_encode bits False)]
     (let? [_ (assert_eq encoded "aGVsbG8=")]
       (let? [_ (assert_eq encoded_no_pad "aGVsbG8")]
-        (match (bit_array/base64_decode encoded_no_pad)
-          (Error _) ~> (Error "base64 decode failed")
-          (Ok decoded) ~> (assert_eq (bit_array/to_string decoded) (Ok "hello")))))))
+        (match (bit_array/base64_decode encoded_no_pad) with
+          (Error _) -> (Error "base64 decode failed")
+          (Ok decoded) -> (assert_eq (bit_array/to_string decoded) (Ok "hello")))))))
 
 (test
   "bit_array/base16 roundtrip"
   (let [bits (bit_array/from_string "hello")]
     (let? [_ (assert_eq (bit_array/base16_encode bits) "68656c6c6f")]
-      (match (bit_array/base16_decode "68656c6c6f")
-        (Error _) ~> (Error "base16 decode failed")
-        (Ok decoded) ~> (assert_eq (bit_array/to_string decoded) (Ok "hello"))))))
+      (match (bit_array/base16_decode "68656c6c6f") with
+        (Error _) -> (Error "base16 decode failed")
+        (Ok decoded) -> (assert_eq (bit_array/to_string decoded) (Ok "hello"))))))
 
 (test
   "bit_array/starts_with and compare"

@@ -9,48 +9,48 @@
 
 ;;; Returns true if the option is a Some value.
 (pub let is_some {option}
-  (match option
-    (Some _) ~> True
-    None ~> False))
+  (match option with
+    (Some _) -> True
+    None -> False))
 
 ;;; Returns true if the option is a Some and the value inside of it matches a predicate.
 (pub let is_some_and {function option}
-  (match option
-    (Some x) ~> (function x)
-    None ~> False))
+  (match option with
+    (Some x) -> (function x)
+    None -> False))
 
 ;;; Returns true if the option is a None value.
 (pub let is_none {option}
-  (match option
-    (Some _) ~> False
-    None ~> True))
+  (match option with
+    (Some _) -> False
+    None -> True))
 
 ;;; Returns true if the option is a None or the value inside of it matches a predicate.
 (pub let is_none_or {function option}
-  (match option
-    (Some x) ~> (function x)
-    None ~> True))
+  (match option with
+    (Some x) -> (function x)
+    None -> True))
 
 ;;; Create an option from a result
 (pub let from_result {result}
-  (match result
-    (Ok x) ~> (Some x)
-    (Error _) ~> None))
+  (match result with
+    (Ok x) -> (Some x)
+    (Error _) -> None))
 
 ;;; Create a Result from an Option
 (pub let to_result {error option}
-  (match option
-    (Some x) ~> (Ok x)
-    (None) ~> (Error error)))
+  (match option with
+    (Some x) -> (Ok x)
+    (None) -> (Error error)))
 
 ;;; Returns the contained Some value or a provided default.
 (pub let unwrap_or {default option}
-  (match option
-    (Some x) ~> x
-    None ~> default))
+  (match option with
+    (Some x) -> x
+    None -> default))
 
 ;;; If Some x apply a function to x
 (pub let map {function option}
-  (match option
-    (Some x) ~> (function x)
-    None ~> None))
+  (match option with
+    (Some x) -> (function x)
+    None -> None))

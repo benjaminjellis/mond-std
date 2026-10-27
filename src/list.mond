@@ -69,7 +69,7 @@
 ;;; Returns the last element in the given list.
 ;;;  Returns `Error ()` if the list is empty.
 (pub let last {list}
-  (match list
-    [] ~> (Error ())
-    [last] ~> (Ok last)
-    [_ | t] ~> (last t)))
+  (match list with
+    [] -> (Error ())
+    [last] -> (Ok last)
+    [_ | t] -> (last t)))

@@ -5,13 +5,13 @@
 (use result [Result])
 
 (pub type Uri
-  [(:scheme ~ Option String)
-   (:userinfo ~ Option String)
-   (:host ~ Option String)
-   (:port ~ Option Int)
-   (:path ~ String)
-   (:query ~ Option String)
-   (:fragment ~ Option String)])
+  [:scheme (Option String)
+   :userinfo (Option String)
+   :host (Option String)
+   :port (Option Int)
+   :path String
+   :query (Option String)
+   :fragment (Option String)])
 
 (pub let empty {}
   (Uri
@@ -34,16 +34,16 @@
   (remove_dot_segments_loop input []))
 
 (let remove_dot_segments_loop {input accumulator}
-  (match input
-    [] ~> (list/reverse accumulator)
-    [segment | rest] ~> (let [accumulator (match segment accumulator
-                                "" accumulator ~> accumulator
-                                "." accumulator ~> accumulator
-                                ".." [] ~> []
-                                ".." [_ | accumulator] ~> accumulator
-                                segment accumulator ~> (list/prepend
-                                                         segment
-                                                         accumulator))]
+  (match input with
+    [] -> (list/reverse accumulator)
+    [segment | rest] -> (let [accumulator (match segment accumulator with
+                                            "" accumulator -> accumulator
+                                            "." accumulator -> accumulator
+                                            ".." [] -> []
+                                            ".." [_ | accumulator] -> accumulator
+                                            segment accumulator -> (list/prepend
+                                                                     segment
+                                                                     accumulator))]
                           (remove_dot_segments_loop rest accumulator))))
 
 ;;; Parse a URI query string into key/value pairs.

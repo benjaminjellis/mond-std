@@ -3,6 +3,4 @@
 
 (test
   "atom/to_string roundtrip"
-  (assert_eq
-    (atom/to_string (atom/create "tcp"))
-    "tcp"))
+  (assert_eq (atom/to_string (atom/create "tcp")) "tcp"))

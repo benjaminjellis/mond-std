@@ -4,8 +4,8 @@
 
 (test
   "env/current_os returns a known variant"
-  (match (env/os)
-    Linux ~> (assert True)
-    Mac ~> (assert True)
-    Windows ~> (assert True)
-    Other ~> (assert True)))
+  (match (env/os) with
+    Linux -> (assert True)
+    Mac -> (assert True)
+    Windows -> (assert True)
+    Other -> (assert True)))
