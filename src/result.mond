@@ -8,57 +8,57 @@
 
 ;;; Returns true if the result is Ok.
 (pub let is_ok {result}
-  (match result
-    (Ok _) ~> True
-    (Error _) ~> False))
+  (match result with
+    (Ok _) -> True
+    (Error _) -> False))
 
 ;;; Returns true if the result is Ok and the value inside of it matches a predicate.
 (pub let is_ok_and {function result}
-  (match result
-    (Ok x) ~> (function x)
-    (Error _) ~> False))
+  (match result with
+    (Ok x) -> (function x)
+    (Error _) -> False))
 
 ;;; Returns true if the result is Error
 (pub let is_error {result}
-  (match result
-    (Ok _) ~> False
-    (Error _) ~> True))
+  (match result with
+    (Ok _) -> False
+    (Error _) -> True))
 
 ;;; Returns true if the result is Error and the value inside of it matches a predicate.
 (pub let is_err_and {function result}
-  (match result
-    (Ok _) ~> False
-    (Error err) ~> (function err)))
+  (match result with
+    (Ok _) -> False
+    (Error err) -> (function err)))
 
 ;;; Try apply `function` to the Result if it's `Ok`
 (pub let try {function result}
-  (match result
-    (Ok x) ~> (function x)
-    (Error err) ~> (Error err)))
+  (match result with
+    (Ok x) -> (function x)
+    (Error err) -> (Error err)))
 
 ;;; Maps a Result 'a 'e to Result 'c 'e by applying a function to a contained Ok value, 
 ;;; leaving an Error value untouched.
 ;;; This function can be used to compose the results of two functions.
 (pub let map {function result}
-  (match result
-    (Ok x) ~> (Ok (function x))
-    (Error err) ~> (Error err)))
+  (match result with
+    (Ok x) -> (Ok (function x))
+    (Error err) -> (Error err)))
 
 ;;; Returns the provided default (if Error), or applies a function to the contained value (if Ok).
 (pub let map_or {default function result}
-  (match result
-    (Ok x) ~> (function x)
-    (Error _) ~> default))
+  (match result with
+    (Ok x) -> (function x)
+    (Error _) -> default))
 
 ;;; Maps a Result 'a 'e to Result 't 'f by applying a function to a contained Error value, 
 ;;; leaving an Ok value untouched.
 ;;; This function can be used to pass through a successful result while handling an error.
 (pub let map_err {op result}
-  (match result
-    (Ok x) ~> (Ok x)
-    (Error err) ~> (Error (op err))))
+  (match result with
+    (Ok x) -> (Ok x)
+    (Error err) -> (Error (op err))))
 
 (pub let flatten {result}
-  (match result
-    (Ok inner) ~> inner
-    (Error err) ~> (Error err)))
+  (match result with
+    (Ok inner) -> inner
+    (Error err) -> (Error err)))

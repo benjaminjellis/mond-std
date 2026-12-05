@@ -27,3 +27,12 @@
   (let [bits (bit_array/from_string "hi")
         tree (bytes_tree/from_bit_array bits)]
     (assert_eq (bytes_tree/to_bit_array tree) bits)))
+
+(test
+  "bytes_tree nested concatenation preserves order and empty trees"
+  (let [empty (bytes_tree/concat [])
+        left (bytes_tree/append (bytes_tree/from_string "hello") empty)
+        tree (bytes_tree/concat [empty left (bytes_tree/from_string " world")])]
+    (assert_eq
+      (bit_array/to_string (bytes_tree/to_bit_array tree))
+      (Ok "hello world"))))

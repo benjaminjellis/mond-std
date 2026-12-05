@@ -1,6 +1,6 @@
 (pub type ['a 'b] Pair
-  [(:first ~ 'a)
-   (:second ~ 'b)])
+  [:first 'a
+   :second 'b])
 
 ;;; Returns the first element of a Pair
 (pub let first {pair}

@@ -83,7 +83,7 @@
   "list/flat_map can drop items by returning empty lists"
   (assert_eq
     (list/flat_map
-      (f {x} -> (match (= (% x 2) 0) True ~> [x] False ~> []))
+      (f {x} -> (match (= (% x 2) 0) with True -> [x] False -> []))
       [1 2 3 4 5 6])
     [2 4 6]))
 
@@ -91,7 +91,7 @@
   "list/filter_map keeps ok values and preserves order"
   (assert_eq
     (list/filter_map
-      (f {x} -> (match x 2 ~> (Ok "two") 4 ~> (Ok "four") _ ~> (Error ())))
+      (f {x} -> (match x with 2 -> (Ok "two") 4 -> (Ok "four") _ -> (Error ())))
       [1 2 3 4])
     ["two" "four"]))
 

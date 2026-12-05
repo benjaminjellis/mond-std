@@ -9,8 +9,8 @@
 
 ;;; Minimal structured decode error.
 (pub type DecodeError
-  [(:expected ~ String)
-   (:found ~ String)])
+  [:expected String
+   :found String])
 
 ;;; Lift a typed Mond value into Unknown.
 (pub extern let from ~ ('a -> Unknown) mond_unknown_helpers/from)
@@ -19,12 +19,12 @@
 (pub extern let run ~ (Unknown -> Decoder 'a -> (Result 'a (List DecodeError))) mond_unknown_helpers/run)
 
 ;;; Primitive decoders.
-(pub extern let string ~ (Unit -> Decoder String) mond_unknown_helpers/string)
-(pub extern let int ~ (Unit -> Decoder Int) mond_unknown_helpers/int)
-(pub extern let float ~ (Unit -> Decoder Float) mond_unknown_helpers/float)
-(pub extern let bool ~ (Unit -> Decoder Bool) mond_unknown_helpers/bool)
-(pub extern let bit_array ~ (Unit -> Decoder BitArray) mond_unknown_helpers/bit_array)
-(pub extern let dynamic ~ (Unit -> Decoder Unknown) mond_unknown_helpers/dynamic)
+(pub extern let string ~ ({} -> (Decoder String)) mond_unknown_helpers/string)
+(pub extern let int ~ ({} -> (Decoder Int)) mond_unknown_helpers/int)
+(pub extern let float ~ ({} -> (Decoder Float)) mond_unknown_helpers/float)
+(pub extern let bool ~ ({} -> (Decoder Bool)) mond_unknown_helpers/bool)
+(pub extern let bit_array ~ ({} -> (Decoder BitArray)) mond_unknown_helpers/bit_array)
+(pub extern let dynamic ~ ({} -> (Decoder Unknown)) mond_unknown_helpers/dynamic)
 
 ;;; Structural decoders.
 (pub extern let list ~ ((Decoder 'a) -> (Decoder (List 'a))) mond_unknown_helpers/list)

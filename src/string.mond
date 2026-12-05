@@ -32,39 +32,39 @@
 (pub extern let to_graphemes ~ (String -> (List String)) mond_string_helpers/to_graphemes)
 
 (pub let slice {string idx len}
-  (match (<= len 0)
-    True ~> ""
-    False ~>
-      (match (< idx 0)
-        True ~> (let [translated_idx (+ (length string) idx)]
-                  (match (< translated_idx 0)
-                    True ~> ""
-                    False ~> (grapheme_slice string translated_idx len)))
-        False ~> (grapheme_slice string idx len))))
+  (match (<= len 0) with
+    True -> ""
+    False ->
+      (match (< idx 0) with
+        True -> (let [translated_idx (+ (length string) idx)]
+                  (match (< translated_idx 0) with
+                    True -> ""
+                    False -> (grapheme_slice string translated_idx len)))
+        False -> (grapheme_slice string idx len))))
 
 ;;; Drops *n* graphemes from the end of a `String`.
 ;;; This function traverses the full string, so it runs in linear time with the
 ;;; size of the string. Avoid using this in a loop.
 (pub let drop_end {from up_to}
-  (match (<= up_to 0)
-    True ~> from
-    False ~> (slice from 0 (- (length from) up_to))))
+  (match (<= up_to 0) with
+    True -> from
+    False -> (slice from 0 (- (length from) up_to))))
 
 ;;; Drops *n* graphemes from the start of a `String`.
 (pub let drop_start {from up_to}
-  (match (<= up_to 0)
-    True ~> from
-    False ~> (slice from up_to (length from))))
+  (match (<= up_to 0) with
+    True -> from
+    False -> (slice from up_to (length from))))
 
 (pub let join {separator values}
-  (match values
-    [] ~> ""
-    [value | rest] ~> (join_with_loop separator value rest)))
+  (match values with
+    [] -> ""
+    [value | rest] -> (join_with_loop separator value rest)))
 
 (let join_with_loop {separator accumulator values}
-  (match values
-    [] ~> accumulator
-    [value | rest] ~> (join_with_loop
+  (match values with
+    [] -> accumulator
+    [value | rest] -> (join_with_loop
                         separator
                         (concat (concat accumulator separator) value)
                         rest)))

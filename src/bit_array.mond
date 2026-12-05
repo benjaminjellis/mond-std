@@ -27,9 +27,9 @@
 
 ;;; Tests whether a bit array is valid UTF-8.
 (pub let is_utf8 {bits}
-  (match (to_string bits)
-    (Ok _) ~> True
-    (Error _) ~> False))
+  (match (to_string bits) with
+    (Ok _) -> True
+    (Error _) -> False))
 
 ;;; Converts a bit array to a UTF-8 string.
 ;;; Returns Error Unit for invalid UTF-8.

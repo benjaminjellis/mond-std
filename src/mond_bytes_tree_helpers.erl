@@ -5,7 +5,7 @@ identity(Value) ->
     Value.
 
 concat(Trees) ->
-    iolist_to_binary(Trees).
+    Trees.
 
 to_bit_array(Tree) ->
     iolist_to_binary(Tree).

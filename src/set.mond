@@ -5,7 +5,7 @@
 
 ;;; A set is a collection of unique members.
 (pub type ['member] Set
-  [(:dict ~ (Map 'member Unit))])
+  [:dict (Map 'member Unit)])
 
 ;;; Create a new empty set.
 (pub let new {}
@@ -25,9 +25,9 @@
 
 ;;; True if a member exists in a set.
 (pub let contains {set member}
-  (match (map/get member (:dict set))
-    (Some _) ~> True
-    None ~> False))
+  (match (map/get member (:dict set)) with
+    (Some _) -> True
+    None -> False))
 
 ;;; Delete a member from a set.
 (pub let delete {set member}
@@ -107,8 +107,8 @@
   (each_loop (to_list set) fun))
 
 (let each_loop {members fun}
-  (match members
-    [] ~> ()
-    [member | rest] ~>
+  (match members with
+    [] -> ()
+    [member | rest] ->
       (do (fun member)
           (each_loop rest fun))))

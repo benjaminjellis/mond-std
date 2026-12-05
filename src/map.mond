@@ -4,7 +4,7 @@
 (pub extern type ['k 'v] Map maps/map)
 
 ;;; Create an empty map.
-(pub extern let new ~ (Unit -> Map 'k 'v) maps/new)
+(pub extern let new ~ ({} -> (Map 'k 'v)) maps/new)
 
 ;;; Insert or update a key.
 (pub extern let put ~ ('k -> 'v -> Map 'k 'v -> Map 'k 'v) maps/put)
@@ -30,8 +30,8 @@
 
 ;;; Result of a take operation: the updated map and the removed value (if present).
 (pub type ['k 'v] TakeResult
-  [(:map ~ Map 'k 'v)
-   (:value ~ Option 'v)])
+  [:map (Map 'k 'v)
+   :value (Option 'v)])
 
 ;;; Remove a key and return both the updated map and the removed value.
 (pub let take {k m}
